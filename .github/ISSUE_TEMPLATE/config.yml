@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/b0dea/sagecoffee/security/advisories/new
+    about: For anything that leaks a token, account id or serial number. Not a public issue.
