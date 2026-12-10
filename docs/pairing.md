@@ -235,8 +235,8 @@ log it.
 | What | Where |
 |---|---|
 | The linking call, the link's fields, the status values | How the vendor app, Sage+ Coffee 1.33.0, links a machine |
-| The same cloud for cooking appliances | `kedube/ha-breville-cooking` `docs/api.md`; `bruhautomation/BRUH-HA-Apps` `bruh-cooking/docs/api.md` |
-| The same Bluetooth platform (Joule Turbo) | `AndreKurait/joule-kitchen` `docs/PROTOCOL.md`, `src/device/protocol.ts`; `sjbertolani/sousvide` `research/FINDINGS.md` |
-| Amazon FreeRTOS BLE services | `amazon-freertos-ble-android-sdk` (`AmazonFreeRTOSConstants.java`) |
+| The same cloud for cooking appliances | [kedube/ha-breville-cooking](https://github.com/kedube/ha-breville-cooking) `docs/api.md`; [bruhautomation/BRUH-HA-Apps](https://github.com/bruhautomation/BRUH-HA-Apps) `bruh-cooking/docs/api.md` |
+| The same Bluetooth platform (Joule Turbo) | [AndreKurait/joule-kitchen](https://github.com/AndreKurait/joule-kitchen) `docs/PROTOCOL.md`, `src/device/protocol.ts`; [sjbertolani/sousvide](https://github.com/sjbertolani/sousvide) `research/FINDINGS.md` |
+| Amazon FreeRTOS BLE services | [aws/amazon-freertos-ble-android-sdk](https://github.com/aws/amazon-freertos-ble-android-sdk) (`AmazonFreeRTOSConstants.java`) |
 | Manual | `https://assets.breville.com/BES995/BES995_ANZ_IB_A25_LR.pdf`, pages 9 and 12 |
 | App store availability | `https://itunes.apple.com/lookup?id=6744199286&country=<cc>` |

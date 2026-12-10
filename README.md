@@ -441,7 +441,7 @@ repository; reports from other machine models are especially welcome.
 - **[ITSpecialist111](https://github.com/ITSpecialist111)**, **[borsic77](https://github.com/borsic77)** and **[zales](https://github.com/zales)**: the water fault codes, the Oracle Jet findings and the out-of-order report handling, first written for the Home Assistant integration.
 - **[b0dea](https://github.com/b0dea)** maintains this project: gathering the work above, the fixes from reviewing it, parsed faults, read-only models, and linking a machine without the vendor app (`sagectl pair`), with the protocol notes in [docs/pairing.md](docs/pairing.md).
 
-The protocol notes also lean on two public write-ups of the same Breville platform, both listed under Sources in [docs/pairing.md](docs/pairing.md).
+The protocol notes also lean on public write-ups of the same Breville platform by [kedube](https://github.com/kedube/ha-breville-cooking), [bruhautomation](https://github.com/bruhautomation/BRUH-HA-Apps), [AndreKurait](https://github.com/AndreKurait/joule-kitchen) and [sjbertolani](https://github.com/sjbertolani/sousvide), for facts only: none of their code is used here. They are listed under Sources in [docs/pairing.md](docs/pairing.md).
 
 ## License
 
