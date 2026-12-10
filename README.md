@@ -50,7 +50,10 @@ This stores your refresh token in `~/.config/sagecoffee/config.toml` with secure
 ### 1b. Link Your Machine Without the App
 
 The machine must be paired with your account before anything else works. If the Sage+ Coffee /
-Breville+ Coffee app is not offered in your country, `sagectl` can do it:
+Breville+ Coffee app is not offered in your country, `sagectl` can do it. The
+[step-by-step guide](docs/pairing.md#step-by-step) covers everything from creating the account
+to checking the result, including the one step that is easy to miss: the machine's region has
+to be a country where the app is offered. In short:
 
 ```bash
 pip install "sagecoffee[ble] @ git+https://github.com/b0dea/sagecoffee"

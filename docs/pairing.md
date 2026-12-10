@@ -14,6 +14,122 @@ This exists for interoperability: so that someone who owns one of these machines
 connected features where the vendor's app is not available to them. It links your own machine
 to your own account, with the code the machine itself shows you.
 
+## Which case are you in?
+
+| Your situation | What to do |
+|---|---|
+| The Sage+ Coffee or Breville+ Coffee app is in your app store | Link the machine with the app, as its manual says. Nothing here is needed; go straight to the Home Assistant integration or `sagectl`. |
+| The app is not in your app store | Follow [Step by step](#step-by-step) below. |
+| The machine is linked, but switching it on remotely does nothing | The region on the machine is one without the app. See [step 2](#2-set-the-machines-region) and [If something goes wrong](#if-something-goes-wrong). |
+| The machine is linked, but its clock is wrong and cannot be set | The clock follows the region. See [step 2](#2-set-the-machines-region). |
+| "Connect to app" is missing from the machine's menu | Same cause: the region. See [step 2](#2-set-the-machines-region). |
+
+## Step by step
+
+For a machine that has never been linked, in a country where the app is not offered.
+
+**You need:** the machine, a computer with Bluetooth that can sit within a couple of metres of
+it (a Mac is what this was tested with), Python 3.11 or newer on that computer, and a phone
+with a camera.
+
+### 1. Create an account
+
+On the brand's own website (`sageappliances.com` or `breville.com`), create an account with an
+**e-mail address and a password**. Not "Sign in with Google" or Apple: the tool signs in with a
+password.
+
+### 2. Set the machine's region
+
+In the machine's settings, set its country or region to **one where the vendor app is
+offered**. This is the step that is easy to miss, and it matters three times over:
+
+- Only then does the machine show the "Connect to app" screen that linking needs.
+- Only then does it obey a remote power-on afterwards.
+- The machine takes its **time zone** from the region and its clock cannot be set by hand in
+  such a region. So choose a country **that shares your clock**, summer time included.
+
+Countries whose App Store carried Sage+ Coffee in December 2026: Austria, Belgium, Denmark,
+Finland, France, Germany, Ireland, Italy, the Netherlands, Norway, Poland, Portugal, Spain,
+Sweden, Switzerland and the United Kingdom. The machine's own idea of this list was not read
+out; the test is whether "Connect to app" appears in its menu.
+
+Leave the region there afterwards. Changing it later resets the time zone, and changing it to
+a country without the app switches remote power-on off again (the machine stays linked).
+
+### 3. Put the machine on Wi-Fi
+
+From the machine's own screen, as its manual describes. Wait until it shows as connected.
+
+### 4. Install the tool and sign in
+
+On the computer:
+
+```bash
+python3 -m venv sage && source sage/bin/activate
+pip install "sagecoffee[ble] @ git+https://github.com/b0dea/sagecoffee"
+sagectl bootstrap --username you@example.com --app sageCoffee
+```
+
+It asks for the account's password and does not store it. For a Breville account use
+`--app brevilleCoffee`.
+
+### 5. Show the QR code and copy its link
+
+On the machine: **Settings → Connectivity → Connect to app**. A QR code appears. Keep that
+screen showing until the end: the machine only answers over Bluetooth while it shows, and the
+code in the link is new each time the screen is opened.
+
+The QR code holds a link. Get it as text, without opening it:
+
+- iPhone: take a photo, open it in Photos, press and hold the code, **Copy Link**.
+- Android: point Google Lens or the camera at it and choose to copy the address (not tried
+  here).
+
+Then get that text to the computer (a note, a message to yourself). It starts with
+`https://coffee.sageappliances.com/onboard?`.
+
+### 6. Link
+
+With the computer close to the machine:
+
+```bash
+sagectl pair
+```
+
+Paste the link when asked; it is not shown as you paste. Do not put the link on the command
+line itself: a shell changes its `?` and `&`. The tool finds the machine over Bluetooth, reads
+its serial number, and links it to your account. It prints `Linked.` and lists the machine.
+
+### 7. Check
+
+```bash
+sagectl doctor
+```
+
+It should report the machine connected, remote power-on allowed, and its clock matching the
+computer's. If one of those is a problem, it says why.
+
+### 8. Use it
+
+- Home Assistant: install [b0dea/sageha](https://github.com/b0dea/sageha) and sign in with the
+  same account.
+- Or the command line: `sagectl wake`, `sagectl sleep`, `sagectl tail`.
+
+## If something goes wrong
+
+| What you see | Why | What to do |
+|---|---|---|
+| No "Connect to app" in the machine's menu | The region is a country without the app | Step 2 |
+| `sagectl pair`: "showing a newer QR code" | The link is from an earlier opening of the screen | Copy the link again from the code showing now |
+| `sagectl pair`: "not found over Bluetooth" | The QR screen closed, or the computer is too far away | Reopen the screen, move closer, run it again |
+| `sagectl pair`: "not connected to the cloud yet" | The machine is not on Wi-Fi, or has only just joined | Step 3, wait a minute, run it again |
+| `sagectl appliances` shows nothing after linking | The account's brand and `--app` differ | Sign in again with the other `--app` |
+| Power-on does nothing; `sagectl doctor` says remote power-on is off | The region was changed to a country without the app | Step 2. No need to link again |
+| The machine's clock is an hour or more off and its date and time menu is locked | The region's time zone is not yours | Choose a region that shares your clock |
+| The machine switches on by itself some time after a power-on that did nothing | The refused request was still waiting in the cloud | Send a power-off once to clear it |
+
+To undo everything: `sagectl unpair <serial>` removes the machine from the account.
+
 ## How linking works
 
 Worked out from how the vendor app (Sage+ Coffee 1.33.0) links a machine, then done for real.
@@ -50,22 +166,6 @@ Worked out from how the vendor app (Sage+ Coffee 1.33.0) links a machine, then d
 In this library: `sagecoffee/pairing.py` (the link), `sagecoffee/ble.py` (the Bluetooth read),
 `pair_appliance` and `unpair_appliance` on the clients, and the commands `sagectl pair` and
 `sagectl unpair`.
-
-### Linking a machine
-
-```bash
-pip install "sagecoffee[ble] @ git+https://github.com/b0dea/sagecoffee"
-sagectl bootstrap --username <email> --app sageCoffee     # once; asks for the password
-sagectl pair                                               # asks for the link from the QR code
-```
-
-- Open the QR screen and keep it showing. Copy the link out of the code (on an iPhone: photo,
-  then press and hold the code in Photos, Copy Link).
-- Run `sagectl pair` close to the machine and paste the link when asked. It is not echoed.
-- Do not put the link on the command line: a shell escapes its `?` and `&`, and a shell
-  command guard may refuse the paste.
-- A stale link gives "showing a newer QR code"; an unreachable machine gives "not found over
-  Bluetooth". `--serial` skips Bluetooth if the serial is already known.
 
 ## What a freshly linked BES995 reports
 
